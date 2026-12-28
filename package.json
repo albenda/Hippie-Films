@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "node page/build.mjs dist --launch",
+    "build": "node page/soon.mjs dist",
+    "build:full": "node page/build.mjs dist --launch",
     "build:previous": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint ."
