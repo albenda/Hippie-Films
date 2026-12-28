@@ -20,11 +20,12 @@ $$('video.lp').forEach(v => { io.observe(v); near.observe(v); });
 // pause everything
 const mo = $('.mo'), pv = () => { mo.setAttribute('aria-pressed', stop); mo.setAttribute('aria-label', stop ? T.play : T.pause); };
 pv(); mo.onclick = () => { stop = !stop; pv(); $$('video').forEach(v => stop ? v.pause() : v._w && play(v)); };
-// sound: a real recording of the sea, off until asked for
-const so = $('.so1'); let au;
-so.onclick = () => { au = au || Object.assign(new Audio(so.dataset.src), { loop: true, volume: 0 }); const on = so.getAttribute('aria-pressed') !== 'true'; so.setAttribute('aria-pressed', on); so.setAttribute('aria-label', on ? T.soundOff : T.soundOn);
-  clearInterval(au.f); if (on) au.play().catch(() => {}); au.f = setInterval(() => { const n = au.volume + (on ? .05 : -.08); au.volume = Math.max(0, Math.min(.8, n)); if (n <= 0 || n >= .8) { clearInterval(au.f); if (!on) au.pause(); } }, 50); };
-D.addEventListener('visibilitychange', () => { if (au && D.hidden) au.pause(); else if (au && so.getAttribute('aria-pressed') === 'true') au.play(); });
+// plates turn a little with the scroll; photographed from above, so they can
+const pl = $('.pl'), pi = $$('.pl img'); let pon = false, pr = 0;
+if (!calm) { const turn = () => { pr = 0; const b = pl.getBoundingClientRect(), t = (b.top + b.height / 2) / innerHeight - .5; pi.forEach((x, i) => { x.style.transform = `rotate(${(t * [26, -20, 32][i]).toFixed(2)}deg)`; }); };
+  new IntersectionObserver(e => { pon = e[0].isIntersecting; if (pon) turn(); }).observe(pl); addEventListener('scroll', () => { if (pon && !pr) pr = requestAnimationFrame(turn); }, { passive: true }); }
+// one dish: photo and drawing
+const sl = $('.sl'), sr = $('input', sl); sr.addEventListener('input', () => sl.style.setProperty('--x', sr.value + '%'));
 // rows
 $$('.ar').forEach(a => { const r = D.getElementById(a.dataset.r), [p, n] = $$('button', a), go = s => r.scrollBy({ left: s * (D.dir === 'rtl' ? -1 : 1) * r.clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
   p.onclick = () => go(-1); n.onclick = () => go(1); const u = () => { const x = Math.abs(r.scrollLeft); p.disabled = x < 8; n.disabled = x > r.scrollWidth - r.clientWidth - 8; }; r.addEventListener('scroll', u, { passive: true }); addEventListener('resize', u); u(); });
