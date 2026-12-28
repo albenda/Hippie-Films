@@ -2,6 +2,8 @@
 
 A mobile-first React landing page for Tal Ben David's connected creative brands, built as a high-end QR business card and mini portfolio destination.
 
+The live page is built from `page/` (plain HTML, Hebrew and English). The earlier React page stays in `src/` as a way back: `npm run build:previous`.
+
 ## Run Locally
 
 ```bash
