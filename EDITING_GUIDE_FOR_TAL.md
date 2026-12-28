@@ -38,6 +38,21 @@ Tal can edit directly in the browser:
 
 Every push to `main` triggers GitHub Actions and updates the live site.
 
+## The Current Page
+
+The live page is built from the `page/` folder:
+
+- `page/content.mjs`: all texts in Hebrew and English, the list of films and photos, phone, WhatsApp, email and social links
+- `page/public/media/`: the films and photos themselves
+- `page/style.css`: the design
+- `page/app.js`: how films play, and the message builder
+
+`npm run build` writes the finished page to `dist/`.
+
+## Previous Page (kept as a way back)
+
+The earlier React page is still here in `src/`, `public/` and `index.html`. To bring it back, change `"build"` in `package.json` to `"vite build"` and push. The sections below describe that page.
+
 ## Main Files to Edit
 
 ### Text, Links, Phone, Email
