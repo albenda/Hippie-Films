@@ -97,7 +97,7 @@ details{border-top:1px solid #000;border-bottom:1px solid #000}details[open]{pad
 .fab{position:fixed;z-index:9;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-end:var(--m);background:#fff;color:#000;border:1px solid #000;border-radius:99px;padding:12px 22px;text-decoration:none;font-weight:500;font-size:17px;transition:opacity .25s,visibility .25s;opacity:0;visibility:hidden}.fab.on{opacity:1;visibility:visible}
 @media(max-width:760px){
  body{font-size:17px}
- nav .ds{display:none}nav{gap:8px}header{padding-top:14px}header .lg{width:196px}
+ nav .ds{display:none}nav{gap:8px}header{padding-top:14px}header .lg{width:min(196px,calc(100vw - 196px))}
  .pan{display:block;position:relative}.pan>a{position:static;background:none}.pan video,.pan>a>img{position:absolute;inset:0;opacity:0}.pan>a.on video,.pan>a.on>img{opacity:1}
  .pan>a::after{display:none}.pan::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
  .pan b,.pan>a:not(:first-child) b{inset-inline-start:var(--m);font-size:clamp(50px,15.4vw,76px);opacity:.62;transition:opacity .3s;padding:4px 0}
