@@ -23,9 +23,9 @@ float fr=mix(.6,mix(1.2,9.,q),smoothstep(2.,15.,-d))*(1.-.3*li);vec3 c=vec3(soft
 float y=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(y),c,1.18);
 float f=dot(n,normalize(vec2(-.55,-.83))),in_=max(-d,0.);
 c*=1.-.3*exp(-in_/3.2)*smoothstep(.25,.9,y);
-c+=(.35+c*.8)*exp(-in_/5.)*(.5*pow(max(f,0.),2.4)+.36*pow(max(-f,0.),2.4));
+c+=(1.-.85*y)*(.35+c*.8)*exp(-in_/5.)*(.5*pow(max(f,0.),2.4)+.36*pow(max(-f,0.),2.4));
 c=mix(c,vec3(1),(1.-smoothstep(.5,1.7,in_))*(.2+.72*pow(abs(f),1.5)*(f>0.?1.:.78)));
-if(li>0.){float il=max(-dl,0.),q=dot(m,normalize(vec2(-.55,-.83)));c+=li*(.05+(.2+c*.5)*exp(-il/4.)*(.16+.4*q*q));c=mix(c,vec3(1),li*(1.-smoothstep(.4,1.5,il))*(.16+.5*pow(abs(q),1.5)));}
+if(li>0.){float il=max(-dl,0.),q=dot(m,normalize(vec2(-.55,-.83)));c+=li*(1.-.8*y)*(.05+(.2+c*.5)*exp(-il/4.)*(.16+.4*q*q));c=mix(c,vec3(1),li*(1.-smoothstep(.4,1.5,il))*(.16+.5*pow(abs(q),1.5)));}
 float e=smoothstep(.5,-.5,d);F=vec4(clamp(c,0.,1.)*e,mix(sh,1.,e));}`;
 const sh = (y, s) => { const o = gl.createShader(y); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
 const P = gl.createProgram(); try { gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); } catch (e) { console.warn(e); return; }
