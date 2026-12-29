@@ -53,7 +53,8 @@ msg();
 const nb = $('.nb'), ln = $('.ln'), gl = $('.gl'), nl = $$('.nb a'), wide = matchMedia('(min-width:1180px)'); let cur = null, top = true;
 const lens = () => { const a = cur && !cur.classList.contains('nc') ? cur : null; ln.style.opacity = a ? 1 : 0; if (a) { ln.style.width = a.offsetWidth + 'px'; ln.style.transform = `translateX(${a.offsetLeft}px)`; } };
 const mark = id => { nl.forEach(a => { const on = a.hash === '#' + id; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); cur = nl.find(a => a.hash === '#' + id) || null; lens(); };
-const no = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && mark(e.target.id)), { rootMargin: '-40% 0% -58%' }); [$('.hero'), ...nl.map(a => $(a.hash))].forEach(x => no.observe(x));
+const here = () => { let id = ''; $$('main>section').forEach(x => { if (x.getBoundingClientRect().top < innerHeight * .41 && nl.some(a => a.hash === '#' + x.id)) id = x.id; }); mark(id); };
+const no = new IntersectionObserver(here, { rootMargin: '-40% 0% -58%' }); $$('main>section').forEach(x => no.observe(x));
 const bar = () => nb.classList.toggle('up', top && !wide.matches);
 new IntersectionObserver(e => { top = e[0].isIntersecting; bar(); }).observe($('header')); wide.addEventListener('change', bar);
 // real refraction where the browser can bend what is behind an element (Chromium); elsewhere the glass is blur and light
