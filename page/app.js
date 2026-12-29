@@ -50,21 +50,12 @@ $$('[data-want]').forEach(b => b.addEventListener('click', () => { like = b.data
 $('button', lk).onclick = () => { like = ''; lk.hidden = true; msg(); };
 msg();
 // section bar: a lens slides to where you are; on small screens it comes in once the header has left
-const nb = $('.nb'), ln = $('.ln'), gl = $('.gl'), nl = $$('.nb a'), wide = matchMedia('(min-width:1180px)'); let cur = null, top = true;
-const lens = () => { const a = cur && !cur.classList.contains('nc') ? cur : null; ln.style.opacity = a ? 1 : 0; if (a) { ln.style.width = a.offsetWidth + 'px'; ln.style.transform = `translateX(${a.offsetLeft}px)`; } };
-const mark = id => { nl.forEach(a => { const on = a.hash === '#' + id; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); cur = nl.find(a => a.hash === '#' + id) || null; lens(); };
+const nb = $('.nb'), nl = $$('.nb a'), wide = matchMedia('(min-width:1180px)'); let top = true;
+const mark = id => { nl.forEach(a => { const on = a.hash === '#' + id; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
 const here = () => { let id = ''; $$('main>section').forEach(x => { if (x.getBoundingClientRect().top < innerHeight * .41 && nl.some(a => a.hash === '#' + x.id)) id = x.id; }); mark(id); };
 const no = new IntersectionObserver(here, { rootMargin: '-40% 0% -58%' }); $$('main>section').forEach(x => no.observe(x));
 const bar = () => nb.classList.toggle('up', top && !wide.matches);
 new IntersectionObserver(e => { top = e[0].isIntersecting; bar(); }).observe($('header')); wide.addEventListener('change', bar);
-// real refraction where the browser can bend what is behind an element (Chromium); elsewhere the glass is blur and light
-if (/Chrome\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url(#a)')) {
-  const bend = () => { const w = nb.offsetWidth, h = nb.offsetHeight, R = h / 2, Z = 20, c = Object.assign(D.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'), m = x.createImageData(w, h), d = m.data;
-    for (let j = 0, o = 0; j < h; j++) for (let i = 0; i < w; i++, o += 4) { const px = i + .5, py = j + .5, dx = px - Math.min(Math.max(px, R), w - R), dy = py - R, l = Math.hypot(dx, dy) || 1, t = Math.min(1, Math.max(0, 1 - (R - l) / Z)), f = 1 - Math.sqrt(1 - t * t); d[o] = 128 - dx / l * f * 127; d[o + 1] = 128 - dy / l * f * 127; d[o + 2] = 128; d[o + 3] = 255; }
-    x.putImageData(m, 0, 0); const F = $('#lq'), at = `x="0" y="0" width="${w}" height="${h}"`; for (const [k, v] of Object.entries({ filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h })) F.setAttribute(k, v);
-    const ch = ['1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0', '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0', '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0'];
-    F.innerHTML = `<feImage href="${c.toDataURL()}" ${at} preserveAspectRatio="none" result="m"/>` + ch.map((k, n) => `<feDisplacementMap in="SourceGraphic" in2="m" scale="${[64, 58, 52][n]}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" values="${k}" result="c${n}"/>`).join('') + '<feBlend in="c0" in2="c1" mode="screen" result="a"/><feBlend in="a" in2="c2" mode="screen"/>'; gl.classList.add('rf'); };
-  let bw = 0; const ro = () => { if (nb.offsetWidth !== bw) { bw = nb.offsetWidth; bend(); } lens(); }; new ResizeObserver(ro).observe(nb); } else new ResizeObserver(lens).observe(nb);
 // full screen: whole films and large photos, with the phone's back button closing it
 const V = $('.vw'), vs = $('.vs'), vt = $('.vt'), films = [...new Set($$('button[data-film]').map(b => b.dataset.film))], pics = $$('.zb'); let set = [], at = 0, film = false, from;
 const show = i => { at = (i + set.length) % set.length; vs.textContent = ''; const [b, s] = [$('b', vt), $('span', vt)], a = $('a', vt); a.hidden = !film;
