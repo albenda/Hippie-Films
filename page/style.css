@@ -1,8 +1,8 @@
 @font-face{font-family:P;src:url(fonts/pr.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:P;src:url(fonts/pm.woff2) format("woff2");font-weight:500;font-display:swap}
 *{box-sizing:border-box;margin:0}
-:root{--m:clamp(20px,3.4vw,56px);--g:clamp(92px,10.5vw,168px);--ink:#fff;--soft:#b0b0b0;--bg:#000;color-scheme:dark}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+:root{--m:max(clamp(20px,3.4vw,56px),env(safe-area-inset-left),env(safe-area-inset-right));--g:clamp(92px,10.5vw,168px);--ink:#fff;--soft:#b0b0b0;--bg:#000;color-scheme:dark}
+html{background:#000;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
 body{font:400 18px/1.5 P,Arial,sans-serif;color:var(--ink);background:#000;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
 img,video,svg{display:block}h1,h2,h3{font-weight:400;text-wrap:balance}
